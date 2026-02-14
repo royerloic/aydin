@@ -62,13 +62,16 @@ Here is the list of currently available methods:
   - Denoising via sparse decomposition (e.g. OMP) over a fixed dictionary (DCT, DST, ...)
   - Denoising via sparse decomposition (e.g. OMP) over a learned dictionary (Kmeans, PCA, ICA, SDL, ...)
 
+- **Edge-preserving:**
+  - Bilateral denoising (*bilateral*)
+
 - **Patch similarity:**
   - Non-Local Means denoising (*nlm*)
-  - BMnD (not available just yet but partly implemented!)
+  - BMnD -- Block-Matching nD denoising, a generalization of BM3D (*bmnd*)
 
 - **Machine learning based:**
   - Noise2Self-FGR: Noise2Self denoising via Feature Generation and Regression (FGR). We use specially crafted integral features. We have several variants that leverage different regressors: CatBoost(cb), lightGBM, linear, perceptron, random-forest, support vector regression)
-  - Noise2Self-CNN: Noise2Self denoising via Convolutional Neural Networks (CNN). This is the original approach of Noise2Self. In our experience this is typically slower to train, and more prone to hallucination and residual noise than FGR.
+  - Noise2Self-CNN: Noise2Self denoising via Convolutional Neural Networks (CNN) using PyTorch. This is the original approach of Noise2Self. In our experience this is typically slower to train, and more prone to hallucination and residual noise than FGR.
 
 - **Other:**
   - Lipschitz continuity denoising.
@@ -103,18 +106,22 @@ Detailed installation instructions of *Aydin Studio* for all three operating sys
 
 ### Install from PyPI
 
-*Aydin* requires Python 3.9 or later. We recommend using a virtual environment:
+*Aydin* requires Python 3.9 or later and NumPy 2.0+. We recommend using a virtual environment:
 ```bash
 pip install aydin
 ```
 
 ### Install for development
 
+The project uses [hatchling](https://hatch.pypa.io/) as its build backend (configured in `pyproject.toml`).
+
 ```bash
 git clone https://github.com/royerlab/aydin.git
 cd aydin
 make setup  # or: pip install -e ".[dev]"
 ```
+
+Run `make help` to see all available development commands (testing, formatting, building, etc.).
 
 ### Platform-specific dependencies
 
@@ -130,6 +137,12 @@ sudo apt install libxcb-cursor0    # Ubuntu/Debian
 sudo dnf install xcb-util-cursor   # Fedora/RHEL
 sudo pacman -S xcb-util-cursor     # Arch Linux
 ```
+
+### GPU acceleration
+
+Aydin uses PyTorch for CNN-based denoising. To enable GPU acceleration, ensure your
+PyTorch installation supports CUDA. See the [PyTorch installation guide](https://pytorch.org/get-started/locally/)
+for platform-specific instructions.
 
 ## How to run ?
 
